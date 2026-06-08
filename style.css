@@ -1,0 +1,322 @@
+/* =============================================
+   style.css — Jogo de Adivinhação
+============================================= */
+
+/* ─── Reset ─── */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --bg:       #0f172a;
+  --surface:  #1e293b;
+  --border:   #334155;
+  --text:     #f1f5f9;
+  --muted:    #94a3b8;
+  --accent:   #818cf8;
+  --radius:   14px;
+  --font:     'Segoe UI', Tahoma, sans-serif;
+}
+
+body {
+  background-color: var(--bg);
+  font-family: var(--font);
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+/* ─── Card ─── */
+.container {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  width: 100%;
+  max-width: 460px;
+  overflow: hidden;
+  box-shadow: 0 32px 80px rgba(0, 0, 0, 0.6);
+  position: relative;
+}
+
+/* ─── Header ─── */
+.card-header {
+  text-align: center;
+  padding: 36px 32px 24px;
+  border-bottom: 1px solid var(--border);
+  background: linear-gradient(160deg, #1e1b4b 0%, #1e293b 100%);
+}
+
+.icon {
+  font-size: 2.6rem;
+  display: block;
+  margin-bottom: 12px;
+}
+
+.card-header h1 {
+  font-size: 1.6rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.descricao {
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.descricao strong {
+  color: var(--accent);
+}
+
+/* ─── Body ─── */
+.card-body {
+  padding: 28px 32px 32px;
+}
+
+/* ─── Barra de tentativas ─── */
+.tentativas-bar {
+  width: 100%;
+  height: 8px;
+  background-color: var(--border);
+  border-radius: 99px;
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+
+.tentativas-fill {
+  height: 100%;
+  width: 100%;
+  background-color: #4ade80;
+  border-radius: 99px;
+  transition: width 0.5s ease, background-color 0.4s ease;
+}
+
+.tentativas-texto {
+  font-size: 12px;
+  color: var(--muted);
+  text-align: right;
+  margin-bottom: 22px;
+}
+
+/* ─── Input + Botão ─── */
+.form-group {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+input[type="number"] {
+  flex: 1;
+  background-color: #0f172a;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text);
+  font-size: 1rem;
+  padding: 13px 16px;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input[type="number"]:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(129, 140, 248, 0.15);
+}
+
+input[type="number"]::placeholder {
+  color: #334155;
+  font-size: 13px;
+}
+
+input[type="number"]:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Remove setas do input number */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+}
+
+#btnChutar {
+  background-color: var(--accent);
+  color: #0f172a;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  padding: 13px 22px;
+  transition: opacity 0.2s, transform 0.15s;
+  white-space: nowrap;
+}
+
+#btnChutar:hover {
+  opacity: 0.85;
+  transform: translateY(-1px);
+}
+
+#btnChutar:active {
+  transform: translateY(0);
+}
+
+#btnChutar:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* ─── Mensagens ─── */
+.mensagem {
+  font-size: 14px;
+  min-height: 24px;
+  margin-bottom: 16px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  text-align: center;
+  transition: all 0.3s ease;
+}
+
+.mensagem.maior {
+  background-color: rgba(96, 165, 250, 0.1);
+  border: 1px solid rgba(96, 165, 250, 0.3);
+  color: #93c5fd;
+}
+
+.mensagem.menor {
+  background-color: rgba(251, 146, 60, 0.1);
+  border: 1px solid rgba(251, 146, 60, 0.3);
+  color: #fdba74;
+}
+
+.mensagem.aviso {
+  background-color: rgba(250, 204, 21, 0.1);
+  border: 1px solid rgba(250, 204, 21, 0.3);
+  color: #fde047;
+}
+
+/* ─── Histórico ─── */
+.historico-wrap {
+  margin-top: 4px;
+}
+
+.historico-label {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+.historico {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  border: 1px solid transparent;
+  animation: popIn 0.25s ease both;
+}
+
+@keyframes popIn {
+  from { transform: scale(0.6); opacity: 0; }
+  to   { transform: scale(1);   opacity: 1; }
+}
+
+.chip-acerto {
+  background-color: rgba(74, 222, 128, 0.15);
+  border-color: rgba(74, 222, 128, 0.4);
+  color: #4ade80;
+}
+
+.chip-maior {
+  background-color: rgba(96, 165, 250, 0.1);
+  border-color: rgba(96, 165, 250, 0.3);
+  color: #93c5fd;
+}
+
+.chip-menor {
+  background-color: rgba(251, 146, 60, 0.1);
+  border-color: rgba(251, 146, 60, 0.3);
+  color: #fdba74;
+}
+
+/* ─── Game Over ─── */
+.game-over {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 40px 32px;
+  gap: 12px;
+  animation: fadeIn 0.35s ease both;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.game-over.vitoria {
+  background-color: rgba(15, 23, 42, 0.96);
+}
+
+.game-over.derrota {
+  background-color: rgba(15, 23, 42, 0.96);
+}
+
+.game-over-icon {
+  font-size: 3.5rem;
+}
+
+.game-over-titulo {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.vitoria .game-over-titulo { color: #4ade80; }
+.derrota .game-over-titulo { color: #f87171; }
+
+.game-over-sub {
+  font-size: 14px;
+  color: var(--muted);
+  max-width: 280px;
+  line-height: 1.6;
+}
+
+.btn-restart {
+  margin-top: 8px;
+  background-color: var(--accent);
+  color: #0f172a;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 13px 28px;
+  transition: opacity 0.2s, transform 0.15s;
+}
+
+.btn-restart:hover {
+  opacity: 0.85;
+  transform: translateY(-1px);
+}
