@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jogo de Adivinhação</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <main class="container">
+
+    <header class="card-header">
+      <span class="icon">🎯</span>
+      <h1>Jogo de Adivinhação</h1>
+      <p class="descricao">Adivinhe o número secreto entre <strong>1</strong> e <strong>100</strong>.<br>Você tem <strong>10 tentativas</strong>.</p>
+    </header>
+
+    <section class="card-body">
+
+      <div class="tentativas-bar">
+        <div class="tentativas-fill" id="tentativasFill"></div>
+      </div>
+
+      <p class="tentativas-texto" id="tentativasTexto">10 tentativas restantes</p>
+
+      <div class="form-group">
+        <input
+          type="number"
+          id="palpite"
+          placeholder="Digite um número (1–100)"
+          min="1"
+          max="100"
+          autocomplete="off"
+        />
+        <button id="btnChutar" onclick="chutar()">Chutar</button>
+      </div>
+
+      <p class="mensagem" id="mensagem"></p>
+
+      <div class="historico-wrap" id="historicoWrap" style="display:none;">
+        <p class="historico-label">Tentativas:</p>
+        <div class="historico" id="historico"></div>
+      </div>
+
+    </section>
+
+    <div class="game-over" id="gameOver" style="display:none;">
+      <span class="game-over-icon" id="gameOverIcon"></span>
+      <p class="game-over-titulo" id="gameOverTitulo"></p>
+      <p class="game-over-sub" id="gameOverSub"></p>
+      <button class="btn-restart" onclick="reiniciar()">Jogar novamente</button>
+    </div>
+
+  </main>
+
+  <script src="script.js"></script>
+
+</body>
+</html>
